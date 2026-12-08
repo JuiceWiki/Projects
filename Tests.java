@@ -1,43 +1,47 @@
 import java.util.Scanner;
 
 public class Tests {
-    private double ave;
     private int count;
-    private int score;
+    private double average;
 
     public Tests() {
-        ave = 0.0;
         count = 0;
-        score = 0;
+        average = Double.NaN;
     }
 
     public void getAverage() {
-        Scanner input = new Scanner(System.in);
-        int sum = 0;
-        count = 0;
+        try (Scanner input = new Scanner(System.in)) {
+            double sum = 0;
+            int countScores = 0;
 
-        System.out.print("Enter a test score (-1 to quit): ");
-        score = input.nextInt();
+            System.out.println("Enter test scores (enter -1 to quit):");
+            double score = input.nextDouble();
 
-        while (score != -1) {
-            sum += score;
-            count++;
-            System.out.print("Enter a test score (-1 to quit): ");
-            score = input.nextInt();
+            while (score != -1) {
+                sum += score;
+                countScores++;
+
+                System.out.println("Enter test scores (enter -1 to quit):");
+                score = input.nextDouble();
+            }
+
+            count = countScores;
+            average = sum / count;
         }
+    }
 
-        ave = count == 0 ? Double.NaN : (double) sum / count;
-        input.close();
+    public int getCount() {
+        return count;
     }
 
     @Override
     public String toString() {
-        return "The average of the " + count + " scores entered is " + String.format("%.2f", ave) + ".";
+        return String.format("The average of the %d scores entered is %.2f.", count, average);
     }
 
     public static void main(String[] args) {
-        Tests test = new Tests();
-        test.getAverage();
-        System.out.println(test);
+        Tests tests = new Tests();
+        tests.getAverage();
+        System.out.println(tests);
     }
 }
